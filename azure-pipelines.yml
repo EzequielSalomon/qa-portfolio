@@ -1,0 +1,29 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+    displayName: Instalar Node
+
+  - script: npm ci
+    displayName: Instalar dependencias
+
+  - script: npx playwright install --with-deps
+    displayName: Instalar navegadores
+
+  - script: npx playwright test
+    displayName: Correr los tests
+    env:
+      CI: 'true'
+
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: playwright-report
+      artifact: playwright-report
+    displayName: Guardar el reporte
