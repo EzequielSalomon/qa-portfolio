@@ -1,0 +1,20 @@
+name: Tests en Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar la imagen
+        run: docker build -t qa-portfolio .
+
+      - name: Correr los tests en el contenedor
+        run: docker run --rm --init --ipc=host qa-portfolio
