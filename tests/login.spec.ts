@@ -8,7 +8,7 @@ test('login correcto muestra los productos', async ({ page }) => {
   await page.getByRole('button', { name: 'Login' }).click();
 
   await expect(page).toHaveURL(/inventory/);
-  await expect(page.getByText('Products')).toBeVisible();
+  await expect(page.getByText('Productos')).toBeVisible();
 });
 
 
