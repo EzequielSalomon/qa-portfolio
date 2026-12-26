@@ -13,6 +13,9 @@ Tests automatizados de [Sauce Demo](https://www.saucedemo.com), una tienda de pr
 |---|---|
 | Login correcto muestra los productos | Positivo |
 | Usuario bloqueado ve un mensaje de error | Negativo |
+| Agregar un producto lo muestra en el carrito | Positivo |
+| Completar una compra muestra la confirmación | Positivo (E2E) |
+| No permite continuar la compra sin código postal | Negativo |
 
 Cada test corre en Chromium, Firefox y WebKit.
 
