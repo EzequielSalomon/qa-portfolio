@@ -21,6 +21,14 @@ steps:
     env:
       CI: 'true'
 
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/junit.xml
+      testRunTitle: Playwright
+    displayName: Publicar resultados
+
   - task: PublishPipelineArtifact@1
     condition: succeededOrFailed()
     inputs:
