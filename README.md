@@ -1,12 +1,14 @@
 # QA Portfolio - Ezequiel Salomon
 
 ![Playwright Tests](https://github.com/EzequielSalomon/qa-portfolio/actions/workflows/playwright.yml/badge.svg)
+![Tests en Docker](https://github.com/EzequielSalomon/qa-portfolio/actions/workflows/docker.yml/badge.svg)
 
 Tests automatizados de interfaz y de API sobre sitios públicos de práctica.
 
 ## Tecnologías
 - Playwright con TypeScript
-- GitHub Actions y Azure DevOps (integración continua)
+- Integración continua con GitHub Actions y Azure DevOps
+- Docker
 - Resultados publicados en formato JUnit
 
 ## Tests de interfaz: [Sauce Demo](https://www.saucedemo.com)
@@ -15,9 +17,10 @@ Corren en Chromium, Firefox y WebKit.
 | Caso | Tipo |
 |---|---|
 | Login correcto muestra los productos | Positivo |
-| Login sin contraseña muestra un mensaje de error | Negativo |
 | Usuario bloqueado ve un mensaje de error | Negativo |
+| Login sin contraseña muestra un mensaje de error | Negativo |
 | Agregar un producto lo muestra en el carrito | Positivo |
+| Quitar un producto lo elimina del carrito | Positivo |
 | Completar una compra muestra la confirmación | Positivo (E2E) |
 | No permite continuar la compra sin código postal | Negativo |
 
@@ -36,7 +39,8 @@ npx playwright install
 npx playwright test
 ```
 
-Solo los tests de API:
+Con Docker:
 ```
-npx playwright test --project=api
+docker build -t qa-portfolio .
+docker run --rm --init --ipc=host qa-portfolio
 ```
