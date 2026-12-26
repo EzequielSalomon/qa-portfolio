@@ -6,7 +6,8 @@ Tests automatizados de interfaz y de API sobre sitios públicos de práctica.
 
 ## Tecnologías
 - Playwright con TypeScript
-- GitHub Actions (integración continua)
+- GitHub Actions y Azure DevOps (integración continua)
+- Resultados publicados en formato JUnit
 
 ## Tests de interfaz: [Sauce Demo](https://www.saucedemo.com)
 Corren en Chromium, Firefox y WebKit.
@@ -14,6 +15,7 @@ Corren en Chromium, Firefox y WebKit.
 | Caso | Tipo |
 |---|---|
 | Login correcto muestra los productos | Positivo |
+| Login sin contraseña muestra un mensaje de error | Negativo |
 | Usuario bloqueado ve un mensaje de error | Negativo |
 | Agregar un producto lo muestra en el carrito | Positivo |
 | Completar una compra muestra la confirmación | Positivo (E2E) |
