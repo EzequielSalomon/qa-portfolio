@@ -25,3 +25,16 @@ test('usuario bloqueado ve un mensaje de error', async ({ page }) => {
   await expect(page.getByText('this user has been locked out')).toBeVisible();
   await expect(page).not.toHaveURL(/inventory/);
 });
+
+test('login sin contraseña muestra un mensaje de error', async ({ page }) => {
+  // Dado que estoy en la página de login
+  await page.goto('https://www.saucedemo.com');
+
+  // Cuando ingreso un usuario y dejo la contraseña vacía
+  await page.getByPlaceholder('Username').fill('standard_user');
+  await page.getByRole('button', { name: 'Login' }).click();
+
+  // Entonces veo que la contraseña es obligatoria
+  await expect(page.getByText('Password is required')).toBeVisible();
+  await expect(page).not.toHaveURL(/inventory/);
+});
