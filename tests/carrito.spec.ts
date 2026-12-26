@@ -37,3 +37,20 @@ test('completar una compra muestra la confirmación', async ({ page }) => {
   await expect(page).toHaveURL(/checkout-complete/);
   await expect(page.getByText('Thank you for your order!')).toBeVisible();
 });
+
+
+test('no permite continuar la compra sin código postal', async ({ page }) => {
+  // 1. Agregar la mochila e ir al formulario
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await page.getByRole('button', { name: 'Checkout' }).click();
+
+  // 2. Completar los datos, menos el código postal
+  await page.getByPlaceholder('First Name').fill('Juan');
+  await page.getByPlaceholder('Last Name').fill('Perez');
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  // 3. Verificar el error y que no avanzó
+  await expect(page.getByText('Postal Code is required')).toBeVisible();
+  await expect(page).toHaveURL(/checkout-step-one/);
+});
