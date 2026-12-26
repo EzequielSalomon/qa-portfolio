@@ -54,3 +54,17 @@ test('no permite continuar la compra sin código postal', async ({ page }) => {
   await expect(page.getByText('Postal Code is required')).toBeVisible();
   await expect(page).toHaveURL(/checkout-step-one/);
 });
+
+test('quitar un producto lo elimina del carrito', async ({ page }) => {
+  // 1. Agregar la mochila e ir al carrito
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await page.locator('[data-test="shopping-cart-link"]').click();
+  await expect(page.getByText('Sauce Labs Backpack')).toBeVisible();
+
+  // 2. Quitarla
+  await page.getByRole('button', { name: 'Remove' }).click();
+
+  // 3. Verificar que ya no está
+  await expect(page.getByText('Sauce Labs Backpack')).toHaveCount(0);
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
+});
